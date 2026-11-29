@@ -13,6 +13,12 @@ GB Miner is the successor of [GB Parano1d Miner](https://github.com/gustlborg/gb
 
 **Current release: v1.2.0**
 
+- **NEB engine r45:** new kernels for RTX 30 and RTX 40 cards (in our measurements about 2.7 % more on an RTX 3060 and up to 1.4 % on Kepler blocks on an RTX 4060 Ti; RTX 3080 and 3090 unchanged). On cards with 32 GB or more, such as the H100 and the RTX 5090, Kepler blocks right after the start mine faster. NOID and TAPE mine as with 1.1.2.
+- **Clock locks per GPU (optional):** `LOCK_CORE_CLOCK` and `LOCK_MEM_CLOCK` take one value for every card or one per `DEVICES` entry (`0` = no lock on that card). For NEB, the miner now lowers a core-clock offset it set on a card that computes wrong results. See [NEB OC profiles](#neb-oc-profiles).
+- **NEB sky search (optional, off by default):** the NEB engine can take part in the NEB project's search in star light curves, next to mining; it earns nothing. See [NEB](#neb).
+
+In 1.1.0 to 1.1.2:
+
 - **New: NEB (Neural Engine Byte).** It runs on an engine of its own that GB Miner starts and watches; start script `start-neb`. NEB mines on the NEB GB Pool by default (`stratum.neb.pool.army`). See [NEB](#neb).
 - **GTX 10-series cards are 16 to 21 % faster** for NOID and TAPE (measured on rented cards: GTX 1060 +20.7 %, GTX 1080 Ti and GTX 1070 +18.2 %, GTX 1050 +17.1 %, P104-100 +16.5 %). Every other card runs the same kernels as in 1.0.2.
 - **General start file:** `start.sh` / `start.bat` mines every coin with all settings by hand, next to the one per coin. `gb-miner coins` lists the coins with their pools, cards and drivers.
