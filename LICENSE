@@ -3070,6 +3070,18 @@ with the releases of the NEB project (two datasets derived from tables of the
 NASA Exoplanet Archive: Kepler threshold-crossing events and TESS objects of
 interest). It is shipped unchanged.
 
+The program also contains the sky search of the NEB project, release 1.0.11
+(spec/sky-search.md, version 1): its search on the processor, the batch and
+result files and the miner side of its transport are written after the Rust
+crate neb-sky of that release, and its test vectors (vectors/sky-search.txt)
+are included unchanged. The GPU kernel of the sky search is an independent
+implementation written against that specification.
+https://github.com/SilasEigen/neb
+
+These parts are licensed under the Apache License, Version 2.0, as is the
+whole NEB project. Its files carry no copyright line of their own; the
+copyright is held by the authors of the NEB project.
+
 The GPU code of the NEB engine was compiled with the NVIDIA CUDA Toolkit and
 runs through the NVIDIA driver installed on the machine. No library of the
 CUDA Toolkit is part of it.

@@ -11,7 +11,7 @@ You pick the coin with one setting, `COIN=noid`, `tape` or `neb` (`--coin`). Wit
 
 GB Miner is the successor of [GB Parano1d Miner](https://github.com/gustlborg/gb-parano1d-miner) 3.0.6. Since 1.0.1 it also runs GTX 900 and GTX 10 cards and is faster on GTX 16, RTX 20 and Volta cards; since 1.1.1 it is faster on GTX 10. Every other card runs the kernels of 3.0.6 unchanged. All of this applies to NOID and TAPE alike.
 
-**Current release: v1.1.2**
+**Current release: v1.2.0**
 
 - **New: NEB (Neural Engine Byte).** It runs on an engine of its own that GB Miner starts and watches; start script `start-neb`. NEB mines on the NEB GB Pool by default (`stratum.neb.pool.army`). See [NEB](#neb).
 - **GTX 10-series cards are 16 to 21 % faster** for NOID and TAPE (measured on rented cards: GTX 1060 +20.7 %, GTX 1080 Ti and GTX 1070 +18.2 %, GTX 1050 +17.1 %, P104-100 +16.5 %). Every other card runs the same kernels as in 1.0.2.
@@ -29,7 +29,7 @@ Since 1.0.1:
 - **HiveOS on a rig with an integrated GPU:** the panel showed one card's hashrate on the integrated GPU (for example an Intel HD Graphics) and left the last card empty, because the HiveOS script reported shifted bus numbers. It now reports each card's own bus number; mining itself and the total hashrate were never affected.
 - RTX 30/40/50, GA100 and Hopper cards run the same kernels as before.
 
-The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/latest).
+The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/tag/v1.2.0).
 
 Since 1.0.0:
 
@@ -44,13 +44,13 @@ Since 1.0.0:
 
 ## Download
 
-Get the archive for your platform from [Releases](../../releases/latest), unpack it, and run it from inside the folder.
+Get the archive for your platform from [Releases](../../releases/tag/v1.2.0), unpack it, and run it from inside the folder.
 
 | Platform | Archive |
 |---|---|
-| Linux | `gb-miner-1.1.2-linux.tar.gz` |
-| Windows | `gb-miner-1.1.2-windows.zip` |
-| HiveOS | `gb-miner-1.1.2.tar.gz` (custom-miner package) |
+| Linux | `gb-miner-1.2.0-linux.tar.gz` |
+| Windows | `gb-miner-1.2.0-windows.zip` |
+| HiveOS | `gb-miner-1.2.0.tar.gz` (custom-miner package) |
 
 The Linux and Windows archives each contain a `SHA256SUMS` file with the SHA-256 of every file inside. The `SHA256SUMS` on the release page lists all three archives.
 
@@ -83,7 +83,7 @@ In the `.bat` files each line reads `set "FIELD=value"`, for example `set "WALLE
 
 **HiveOS:** Flight Sheet → Custom miner:
 - Miner name: `gb-miner`
-- Installation URL: `https://github.com/gustlborg/gb-miner/releases/download/v1.1.2/gb-miner-1.1.2.tar.gz`
+- Installation URL: `https://github.com/gustlborg/gb-miner/releases/download/v1.2.0/gb-miner-1.2.0.tar.gz`
 - Wallet and worker template: `%WAL%.%WORKER_NAME%` (or your address)
 - Pool URL: a pool address, `host:port` (taken as plain Stratum; for a TLS port write `stratum+tls://host:port`), or a pool name such as `gbpool`. Empty means the GB Pool of the coin.
 - Extra config arguments: `COIN=noid`, `tape` or `neb` (without it the wallet decides). Everything else is optional, for example `MODE=performance` or `LOCK_CORE_CLOCK=`, `LOCK_MEM_CLOCK=`, `CORE_OFFSET=` (see the README inside the package).
@@ -116,6 +116,7 @@ For TAPE you can also paste a pool's web address (`https://tape.pool.army`, `htt
 
 - Start `start-neb.sh` / `start-neb.bat`, payout address `neb1…`. Default pool: the NEB GB Pool, `stratum+tcp://stratum.neb.pool.army:3333` (`gbpool`; `gbpool-farm` on 3335, `gbpool-solo` on 3336); any other NEB pool works with its address over plain Stratum. Cards: GTX 16 and RTX 20/30/40/50 and other GPUs with compute capability 7.5, 8.x, 9.x (H100) or 12.x. Driver 535 or newer (on Windows tested with 621); RTX 50 cards run fastest with 580 or newer. The engine uses the GPU's memory for its tables, so nothing else should run on a card while it mines NEB. Leave the memory clock alone for NEB unless you have measured your card: the low memory clock of NOID and TAPE (810 MHz) halves the TESS rate on the RTX 4060 Ti and RTX 5070 Ti we measured (the RTX 3060 lost nothing, see "NEB OC profiles").
 - Wallet, worker, `--devices`, power limit, clock locks and offsets, the backup pool and the HiveOS statistics work as for NOID and TAPE. Mining modes and autotune are for NOID and TAPE only.
+- **Sky search (optional, off by default):** next to mining, the NEB engine can take part in the NEB project's search for repeating dips in the light curves of faint stars. `SKY_CPU_THREADS` (CPU threads at the lowest priority), `SKY_CPU_PERCENT` (share of their time) and `SKY_GPU_PERCENT` (share of each GPU's time, one value or one per GPU: `0,10` = only GPU 1) in `start-neb.sh` / `start-neb.bat` and on HiveOS. It earns nothing; the GPU share is taken from mining while the sky server has work. The miner tells the sky server its payout address and card models.
 
 ## NEB OC profiles
 
@@ -145,9 +146,9 @@ Less power at about the same or a higher hashrate (Fast, Eco), or much less powe
 Depending on which GPU you have, your values will probably differ.
 
 - **Where:** `LOCK_CORE_CLOCK` (Lock), `CORE_OFFSET` (Offset) and `LOCK_MEM_CLOCK` (Mem) in `start-neb.sh` / `start-neb.bat`. They need root on Linux (`sudo sh start-neb.sh`) and Administrator rights on Windows (right-click → Run as administrator). With more than one GPU, also set `DEVICES`, otherwise the miner leaves the clocks alone. At exit the miner puts the card back. On HiveOS, use the OC settings of the rig.
-- **Lock and offset together:** the lock fixes the clock, the offset lets the card reach it at a lower voltage. An offset without a lock saves no power: the card just boosts higher, which can make it unstable.
-- **Start low:** begin with a smaller offset and raise it step by step. Too high an offset shows as a card that drops out, an engine restart in the log, or a pool hashrate clearly below the miner's; NEB does not report it as rejected shares. Then go back a step.
-- **Mixed rigs:** the two locks take one value for all cards, so start one miner per card model, each with its own `DEVICES` and `WORKER`.
+- **Lock and offset together:** the lock fixes the clock, the offset lets the card reach it at a lower voltage. An offset without a lock saves no power: the card just boosts higher, which can make it unstable. There is no voltage option: NVIDIA's documented driver interface has none, and a lock plus an offset is how you undervolt an NVIDIA card.
+- **Start low:** begin with a smaller offset and raise it step by step. A result a card computes wrongly is never sent; the miner then lowers an offset it set on that card by 25 MHz (at most 100 MHz in all) and says so in the log. A card that drops out or an engine restart also means: go back a step.
+- **Mixed rigs:** every setting takes one value for all cards or one per card, in the order of `DEVICES`: e.g. `DEVICES="0,1"`, `LOCK_CORE_CLOCK="2450,1750"`, `CORE_OFFSET="250,200"`, `LOCK_MEM_CLOCK="0,810"` (0 = no lock on that card).
 
 ## Hardware
 
@@ -165,7 +166,7 @@ One binary covers all of these generations, so a mixed rig needs no separate dow
 - **Mining modes:** `--mode performance|balanced|efficiency` (`MODE=` in the start scripts and on HiveOS), default `balanced`. They apply to RTX 30, 40 and 50 cards; other GPUs run their one kernel.
 - **Autotune:** It measures the lowest memory clock that still gives the full hashrate, once per card, and locks it while mining. The proof of work of NOID and TAPE needs no memory bandwidth, so that saves power at the same hashrate; NEB has no autotune. It is off on HiveOS unless you add `AUTOTUNE=on`.
 - **Power and clocks:**
-  - `--powerlimit`, `--lock-core-clock`, `--core-clock-offset` and `--lock-mem-clock` set the card for the run. At exit the miner puts the power limit and the offset back and releases the clock locks it set.
+  - `--powerlimit`, `--lock-core-clock`, `--core-clock-offset` and `--lock-mem-clock` set the card for the run, each with one value for all cards or one per `--devices` entry. At exit the miner puts the power limit and the offset back and releases the clock locks it set.
   - The power limit and the offset are checked against the card's allowed range first.
   - A locked core clock with a positive offset gives the same hashrate at that clock for much less power.
 - **Multi-GPU:** By default the miner uses every supported GPU. `--devices 0,1,2` restricts it to the cards you list.
