@@ -41,7 +41,7 @@ Since 1.0.1:
 - **HiveOS on a rig with an integrated GPU:** the panel showed one card's hashrate on the integrated GPU (for example an Intel HD Graphics) and left the last card empty, because the HiveOS script reported shifted bus numbers. It now reports each card's own bus number; mining itself and the total hashrate were never affected.
 - RTX 30/40/50, GA100 and Hopper cards run the same kernels as before.
 
-The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/tag/v1.3.0).
+The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/latest).
 
 Since 1.0.0:
 
@@ -56,7 +56,7 @@ Since 1.0.0:
 
 ## Download
 
-Get the archive for your platform from [Releases](../../releases/tag/v1.3.0), unpack it, and run it from inside the folder.
+Get the archive for your platform from [Releases](../../releases/latest), unpack it, and run it from inside the folder.
 
 | Platform | Archive |
 |---|---|
@@ -70,11 +70,11 @@ You do not need the CUDA Toolkit, only an NVIDIA driver. For NOID and TAPE: on L
 
 ## Quick start
 
-**Linux and Windows:** Each package holds one start script per coin, with the coin already set: `start-noid.sh`, `start-tape.sh` and `start-neb.sh` (Linux), `start-noid.bat`, `start-tape.bat` and `start-neb.bat` (Windows). Open the one for your coin in a text editor (on Windows right-click → Edit), fill in the block at the top, save, and start it. Fill them in once, and you switch coins by starting another one:
+**Linux and Windows:** Each package holds one start script per coin, with the coin already set: `start-noid.sh`, `start-tape.sh`, `start-neb.sh` and `start-mca.sh` (Linux), `start-noid.bat`, `start-tape.bat`, `start-neb.bat` and `start-mca.bat` (Windows). Open the one for your coin in a text editor (on Windows right-click → Edit), fill in the block at the top, save, and start it. Fill them in once, and you switch coins by starting another one:
 
 | Field | What to put in |
 |---|---|
-| `WALLET` | your payout address, `o1…` in `start-noid.*`, `tape1…` in `start-tape.*`, `neb1…` in `start-neb.*` (required) |
+| `WALLET` | your payout address, `o1…` in `start-noid.*`, `tape1…` in `start-tape.*`, `neb1…` in `start-neb.*`, `mca1…` in `start-mca.*` (required) |
 | `WORKER` | the name shown on the pool (optional; blank = the computer's name) |
 | `POOL` | `gbpool` (default, the GB Pool of the coin), another pool name of the coin (see [Pools](#pools)), or a pool address such as `stratum+tcp://tape.suprnova.cc:3352` (Suprnova's TAPE port for multi-GPU rigs) |
 | `MODE` | optional, NOID and TAPE: `balanced` (default), `performance` (highest hashrate) or `efficiency` (fewest watts per hash) |
