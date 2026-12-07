@@ -10,7 +10,7 @@ accept this License. If you do not accept it, do not use the Software.
    We grant you a personal, non-exclusive, non-transferable, revocable
    license to install and run the Software in unmodified form for the sole
    purpose of mining the proof-of-work of the coins it supports (Parano1d/NOID,
-   Retro Boomer/TAPE and Neural Engine Byte/NEB). No rights are
+   Retro Boomer/TAPE, Neural Engine Byte/NEB and Mercatura/MCA). No rights are
    granted except those expressly stated here.
 
 2. RESTRICTIONS
@@ -3058,12 +3058,18 @@ D. NEB engine (gb-miner-engine_neb) and its data file
 
 The NEB engine (gb-miner-engine_neb) contains, compiled in unchanged, the
 reference implementation of the NEB proof of work (nebhash v2, share
-evaluation, BLAKE3 and ChaCha8 routines) from the NEB project, release 1.0.2:
+evaluation, BLAKE3 and ChaCha8 routines, and the combined ticket of release
+1.1.0) from the NEB project, release 1.1.0 (pow/ref):
 https://github.com/SilasEigen/neb
+The engine checks every result of the GPU against it before a share is sent.
 
 It is licensed under the Apache License, Version 2.0 (full text in section C).
-The GPU engine is an independent implementation written against that
-reference.
+The GPU engine is an implementation of its own written against that
+reference; its kernels contain no code of the NEB project. Two parts of its
+host code follow the CUDA code of the NEB project (pow/gpu, release 1.1.0):
+the BLAKE3 compression of the block header on the processor (the midstate
+handed to the kernels) and the multi-threaded set-up of the per-sample
+gradient tables.
 
 neb-datasets.bin is the dataset file of the NEB main network as published
 with the releases of the NEB project (two datasets derived from tables of the
@@ -3072,16 +3078,71 @@ interest). It is shipped unchanged.
 
 The program also contains the sky search of the NEB project, release 1.0.11
 (spec/sky-search.md, version 1): its search on the processor, the batch and
-result files and the miner side of its transport are written after the Rust
-crate neb-sky of that release, and its test vectors (vectors/sky-search.txt)
-are included unchanged. The GPU kernel of the sky search is an independent
-implementation written against that specification.
+result files and the miner side of its transport are adapted from the Rust
+crate neb-sky of that release (node/crates/neb-sky), and its test vectors
+(vectors/sky-search.txt) are included unchanged. The GPU kernel of the sky
+search is an independent implementation written against that specification.
 https://github.com/SilasEigen/neb
 
 These parts are licensed under the Apache License, Version 2.0, as is the
-whole NEB project. Its files carry no copyright line of their own; the
-copyright is held by the authors of the NEB project.
+whole NEB project. The project ships no NOTICE file and its files carry no
+copyright line of their own; the copyright is held by the authors of the NEB
+project.
 
 The GPU code of the NEB engine was compiled with the NVIDIA CUDA Toolkit and
-runs through the NVIDIA driver installed on the machine. No library of the
-CUDA Toolkit is part of it.
+runs through the NVIDIA driver installed on the machine, which the engine
+loads at run time. No library of the CUDA Toolkit is part of it. On Linux the
+GNU C++ runtime (libstdc++, libgcc) is linked statically under the GPL-3.0
+with the GCC Runtime Library Exception; on Windows the Microsoft Visual C++
+runtime is linked statically under Microsoft's redistribution terms.
+
+------------------------------------------------------------------------------
+E. MCA engine (gb-miner-engine_mca)
+------------------------------------------------------------------------------
+
+The MCA engine (gb-miner-engine_mca) contains, compiled in unchanged, code
+from Mercatura Core, commit 38ea09c2 (branch v0.1),
+https://github.com/Mercatura-Core/Mercatura-Core :
+- the reference implementation of the Mercatura proof of work (MercaHash V1
+  and V2 with its SHA-3 routines), against which the engine checks every
+  result of the GPU before a share is sent;
+- the CUDA device code of MercaHash V1 and V2 (src/mining/cuda_backend.cu and
+  its headers), on which the engine's own GPU kernels are built.
+These files carry the copyright notices of The Mercatura Core developers
+(2026) and of The Bitcoin Core developers (2014-present; 2018-, 2019- and
+2020-present in single files). The SHA-3 routines are based on tiny_sha3 by
+Markku-Juhani O. Saarinen (MIT License),
+https://github.com/mjosaarinen/tiny_sha3 . The files are licensed under the
+MIT License as Mercatura Core distributes it:
+
+    The MIT License (MIT)
+
+    Copyright (c) 2009-2026 The Bitcoin Core developers
+    Copyright (c) 2009-2026 Bitcoin Developers
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+    THE SOFTWARE.
+
+The engine links the CUDA runtime library of the NVIDIA CUDA Toolkit 12.9
+statically (on Linux and on Windows); it is redistributed under the NVIDIA
+CUDA Toolkit End User License Agreement, https://docs.nvidia.com/cuda/eula/ .
+Its GPU code was compiled with the NVIDIA CUDA Toolkit and runs through the
+NVIDIA driver installed on the machine. On Linux the GNU C++ runtime
+(libstdc++, libgcc) is linked statically under the GPL-3.0 with the GCC
+Runtime Library Exception; on Windows the Microsoft Visual C++ runtime is
+linked statically under Microsoft's redistribution terms.

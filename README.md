@@ -5,13 +5,19 @@
   <img src="images/dashboard-neb.png" alt="GB Miner dashboard mining NEB" width="49%">
 </p>
 
-**GB Miner** is a GPU miner for three coins: **Parano1d (NOID)** and **Retro Boomer (TAPE)**, which share the same proof of work (Poseidon2b), and **Neural Engine Byte (NEB)**, mined by an engine of its own (see [NEB](#neb)). For NOID and TAPE it runs on NVIDIA GTX 900/10/16 and RTX 20/30/40/50-series cards, Tesla M40, P100 and P40, Volta (V100, Titan V, Quadro GV100), Hopper (H100) and GA100 (CMP 170HX, A100, A30), on Linux, Windows and HiveOS, with one download per platform. It speaks Stratum and HTTP pools natively.
+**GB Miner** is a GPU miner for four coins: **Parano1d (NOID)** and **Retro Boomer (TAPE)**, which share the same proof of work (Poseidon2b), **Neural Engine Byte (NEB)** and **Mercatura (MCA)**, each mined by an engine of its own (see [NEB](#neb) and [MCA](#mca)). For NOID and TAPE it runs on NVIDIA GTX 900/10/16 and RTX 20/30/40/50-series cards, Tesla M40, P100 and P40, Volta (V100, Titan V, Quadro GV100), Hopper (H100) and GA100 (CMP 170HX, A100, A30), on Linux, Windows and HiveOS, with one download per platform. It speaks Stratum and HTTP pools natively.
 
-You pick the coin with one setting, `COIN=noid`, `tape` or `neb` (`--coin`). Without it the miner goes by your wallet address: `o1…` is NOID, `tape1…` is TAPE, `neb1…` is NEB. The dashboard shows which coin you are mining: **GB Miner · NOID** in green, **GB Miner · TAPE** in orange, **GB Miner · NEB** in violet.
+You pick the coin with one setting, `COIN=noid`, `tape`, `neb` or `mca` (`--coin`). Without it the miner goes by your wallet address: `o1…` is NOID, `tape1…` is TAPE, `neb1…` is NEB, `mca1…` is MCA. The dashboard shows which coin you are mining: **GB Miner · NOID** in green, **GB Miner · TAPE** in orange, **GB Miner · NEB** in violet, **GB Miner · MCA** in gold.
 
 GB Miner is the successor of [GB Parano1d Miner](https://github.com/gustlborg/gb-parano1d-miner) 3.0.6. Since 1.0.1 it also runs GTX 900 and GTX 10 cards and is faster on GTX 16, RTX 20 and Volta cards; since 1.1.1 it is faster on GTX 10. Every other card runs the kernels of 3.0.6 unchanged. All of this applies to NOID and TAPE alike.
 
-**Current release: v1.2.0**
+**Current release: v1.3.0**
+
+- **New: MCA (Mercatura).** GB Miner now mines MercaHash V2 on NVIDIA cards from the GTX 16 and RTX 20 series up to the RTX 50 series, on Linux, Windows and HiveOS; start script `start-mca`, default pool the MCA GB Pool (`stratum.mca.pool.army`). See [MCA](#mca).
+- **Ready for the NEB network upgrade at block 30420** (NEB 1.1.0, around 9 December 2026, 15:00 UTC): from that block on, every NEB attempt computes both models, Kepler and TESS. The NEB engine r46 switches by itself; **GB Miner 1.2.0 and older find no NEB shares after the upgrade, so please update before then.** The NEB hashrate (MA/s) reads lower from then on and cannot be compared with the figures before; block reward and block time stay the same. NOID and TAPE mine as with 1.2.0.
+- **`gb-miner licenses`** prints the license terms and the third-party notices (Windows `gb-miner.exe licenses`, HiveOS `gb-miner-hiveOS licenses`; `--output licenses.txt` writes them to a file). The packages are slimmer: no `LICENSE`, `RELEASE_NOTES.md` or `SHA256SUMS` inside; the notes and the archive checksums are on the release page.
+
+In 1.2.0:
 
 - **NEB engine r45:** new kernels for RTX 30 and RTX 40 cards (in our measurements about 2.7 % more on an RTX 3060 and up to 1.4 % on Kepler blocks on an RTX 4060 Ti; RTX 3080 and 3090 unchanged). On cards with 32 GB or more, such as the H100 and the RTX 5090, Kepler blocks right after the start mine faster. NOID and TAPE mine as with 1.1.2.
 - **Clock locks per GPU (optional):** `LOCK_CORE_CLOCK` and `LOCK_MEM_CLOCK` take one value for every card or one per `DEVICES` entry (`0` = no lock on that card). For NEB, the miner now lowers a core-clock offset it set on a card that computes wrong results. See [NEB OC profiles](#neb-oc-profiles).
@@ -35,7 +41,7 @@ Since 1.0.1:
 - **HiveOS on a rig with an integrated GPU:** the panel showed one card's hashrate on the integrated GPU (for example an Intel HD Graphics) and left the last card empty, because the HiveOS script reported shifted bus numbers. It now reports each card's own bus number; mining itself and the total hashrate were never affected.
 - RTX 30/40/50, GA100 and Hopper cards run the same kernels as before.
 
-The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/latest).
+The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/tag/v1.3.0).
 
 Since 1.0.0:
 
@@ -50,17 +56,17 @@ Since 1.0.0:
 
 ## Download
 
-Get the archive for your platform from [Releases](../../releases/latest), unpack it, and run it from inside the folder.
+Get the archive for your platform from [Releases](../../releases/tag/v1.3.0), unpack it, and run it from inside the folder.
 
 | Platform | Archive |
 |---|---|
-| Linux | `gb-miner-1.2.0-linux.tar.gz` |
-| Windows | `gb-miner-1.2.0-windows.zip` |
-| HiveOS | `gb-miner-1.2.0.tar.gz` (custom-miner package) |
+| Linux | `gb-miner-1.3.0-linux.tar.gz` |
+| Windows | `gb-miner-1.3.0-windows.zip` |
+| HiveOS | `gb-miner-1.3.0.tar.gz` (custom-miner package) |
 
-The Linux and Windows archives each contain a `SHA256SUMS` file with the SHA-256 of every file inside. The `SHA256SUMS` on the release page lists all three archives.
+The `SHA256SUMS` on the release page lists the SHA-256 of all three archives. Inside the package, the program checks every engine against the signed list in `modules/` before it starts it.
 
-You do not need the CUDA Toolkit, only an NVIDIA driver. For NOID and TAPE: on Linux and HiveOS 525 or newer for GTX 900/10/16, RTX 20 and Volta cards (GTX 900, GTX 10 and Volta up to the 580 series, NVIDIA's last one for them) and 580 or newer for every other card; on Windows 580 or newer for every card. For NEB see [NEB](#neb). The Linux and HiveOS binaries run on any 64-bit Linux with glibc 2.31 or newer (Ubuntu 20.04 and later, current HiveOS images).
+You do not need the CUDA Toolkit, only an NVIDIA driver. For NOID and TAPE: on Linux and HiveOS 525 or newer for GTX 900/10/16, RTX 20 and Volta cards (GTX 900, GTX 10 and Volta up to the 580 series, NVIDIA's last one for them) and 580 or newer for every other card; on Windows 580 or newer for every card. For NEB and MCA see [NEB](#neb) and [MCA](#mca). The Linux and HiveOS binaries run on any 64-bit Linux with glibc 2.31 or newer (Ubuntu 20.04 and later, current HiveOS images).
 
 ## Quick start
 
@@ -89,10 +95,10 @@ In the `.bat` files each line reads `set "FIELD=value"`, for example `set "WALLE
 
 **HiveOS:** Flight Sheet → Custom miner:
 - Miner name: `gb-miner`
-- Installation URL: `https://github.com/gustlborg/gb-miner/releases/download/v1.2.0/gb-miner-1.2.0.tar.gz`
+- Installation URL: `https://github.com/gustlborg/gb-miner/releases/download/v1.3.0/gb-miner-1.3.0.tar.gz`
 - Wallet and worker template: `%WAL%.%WORKER_NAME%` (or your address)
 - Pool URL: a pool address, `host:port` (taken as plain Stratum; for a TLS port write `stratum+tls://host:port`), or a pool name such as `gbpool`. Empty means the GB Pool of the coin.
-- Extra config arguments: `COIN=noid`, `tape` or `neb` (without it the wallet decides). Everything else is optional, for example `MODE=performance` or `LOCK_CORE_CLOCK=`, `LOCK_MEM_CLOCK=`, `CORE_OFFSET=` (see the README inside the package).
+- Extra config arguments: `COIN=noid`, `tape`, `neb` or `mca` (without it the wallet decides). Everything else is optional, for example `MODE=performance` or `LOCK_CORE_CLOCK=`, `LOCK_MEM_CLOCK=`, `CORE_OFFSET=` (see the README inside the package).
 
 HiveOS derives the miner name from the archive's file name, so use exactly this URL and `gb-miner`. A flight sheet with the old miner name `parano1d` keeps running GB Parano1d Miner. To switch, create a flight sheet with `gb-miner`. On HiveOS the rig's OC profile owns the clocks: memory-clock autotune stays off there unless you add `AUTOTUNE=on`.
 
@@ -122,11 +128,17 @@ For TAPE you can also paste a pool's web address (`https://tape.pool.army`, `htt
 
 - Start `start-neb.sh` / `start-neb.bat`, payout address `neb1…`. Default pool: the NEB GB Pool, `stratum+tcp://stratum.neb.pool.army:3333` (`gbpool`; `gbpool-farm` on 3335, `gbpool-solo` on 3336); any other NEB pool works with its address over plain Stratum. Cards: GTX 16 and RTX 20/30/40/50 and other GPUs with compute capability 7.5, 8.x, 9.x (H100) or 12.x. Driver 535 or newer (on Windows tested with 621); RTX 50 cards run fastest with 580 or newer. The engine uses the GPU's memory for its tables, so nothing else should run on a card while it mines NEB. Leave the memory clock alone for NEB unless you have measured your card: the low memory clock of NOID and TAPE (810 MHz) halves the TESS rate on the RTX 4060 Ti and RTX 5070 Ti we measured (the RTX 3060 lost nothing, see "NEB OC profiles").
 - Wallet, worker, `--devices`, power limit, clock locks and offsets, the backup pool and the HiveOS statistics work as for NOID and TAPE. Mining modes and autotune are for NOID and TAPE only.
+- **NEB network upgrade at block 30420** (NEB 1.1.0, around 9 December 2026): from then on one attempt covers both NEB models, so the hashrate shown (MA/s) is lower than before and cannot be compared with it. GB Miner 1.2.0 and older find no NEB shares after the upgrade; your pool has to support NEB 1.1.0 as well (the NEB GB Pool does).
 - **Sky search (optional, off by default):** next to mining, the NEB engine can take part in the NEB project's search for repeating dips in the light curves of faint stars. `SKY_CPU_THREADS` (CPU threads at the lowest priority), `SKY_CPU_PERCENT` (share of their time) and `SKY_GPU_PERCENT` (share of each GPU's time, one value or one per GPU: `0,10` = only GPU 1) in `start-neb.sh` / `start-neb.bat` and on HiveOS. It earns nothing; the GPU share is taken from mining while the sky server has work. The miner tells the sky server its payout address and card models.
+
+## MCA
+
+- Start `start-mca.sh` / `start-mca.bat`, payout address `mca1…`. Default pool: the MCA GB Pool, `stratum+tcp://stratum.mca.pool.army:3333` (`gbpool`; `gbpool-farm` on 3335, `gbpool-solo` on 3336); any other MCA pool works with its address over plain Stratum (`stratum+tcp://`). Cards: GTX 16 and RTX 20/30/40/50 and other GPUs with compute capability 7.5, 8.x, 9.x or 12.x (not Volta, Pascal, Maxwell or data-center Blackwell such as the B200). Driver: 525 or newer, RTX 50 cards 570 or newer; with an RTX 50 card and a driver before 580 the engine takes a second kernel, built for those drivers, by itself.
+- HiveOS: `COIN=mca` in "Extra config arguments", or just your `mca1…` address. Wallet, worker, `--devices`, power limit, clock locks and offsets work as for the other coins.
 
 ## NEB OC profiles
 
-Less power at about the same or a higher hashrate (Fast, Eco), or much less power for a lower one (Cool). Measured on our own cards with the NEB engine of GB Miner v1.1.2 (NEB Kepler model of block 9266 and TESS model of block 9317, Linux, about 3 minutes per setting, hashrate and power weighted 82 % Kepler / 18 % TESS as on the chain, against the same card at stock; no invalid share in any setting):
+Less power at about the same or a higher hashrate (Fast, Eco), or much less power for a lower one (Cool). Measured before the NEB upgrade at block 30420 on our own cards with the NEB engine of GB Miner v1.1.2 (NEB Kepler model of block 9266 and TESS model of block 9317, Linux, about 3 minutes per setting, hashrate and power weighted 82 % Kepler / 18 % TESS as on the chain, against the same card at stock; no invalid share in any setting):
 
 ```
 ┌─────────┬─────────┬──────┬────────┬─────┬──────────┬───────┐
@@ -158,7 +170,7 @@ Depending on which GPU you have, your values will probably differ.
 
 ## Hardware
 
-Supported cards (NOID and TAPE; NEB: see above):
+Supported cards (NOID and TAPE; NEB and MCA: see above):
 - **Native kernels:** GTX 900/10/16 and RTX 20/30/40/50-series (with the Tesla M40/M60, Tesla P100/P40/P4 and P102/P104/P106-100), Volta, Hopper (H100; validated on the H100 NVL) and GA100 (validated on the CMP 170HX and the A100 SXM4).
 - **Same chips:** Workstation and data-center cards with the same chips (for example the RTX A-series, A10/A40, L4/L40 and RTX PRO Blackwell) get the same native kernels. Their speed is not measured.
 - **Fallback kernel:** Any other NVIDIA GPU with compute capability 8.0 or newer runs a JIT-compiled fallback kernel. It needs a driver with CUDA 13.3 support or newer.
@@ -186,14 +198,14 @@ This miner mines a disclosed **2 % developer fee** for every coin, into a wallet
 ## Dashboard
 
 In a terminal window the miner shows a live dashboard:
-- **Title:** "GB Miner · NOID", "GB Miner · TAPE" or "GB Miner · NEB".
+- **Title:** "GB Miner · NOID", "GB Miner · TAPE", "GB Miner · NEB" or "GB Miner · MCA".
 - **Top:** pool, wallet, worker, pool latency and block height (NEB: the connection).
 - **Middle:** hashrate with rolling averages, shares, power and efficiency.
 - **Per GPU:** one row with hashrate, shares, temperatures, fan, power and clocks.
 - **Bottom:** the scrolling log.
 
-Keys: `q` quits cleanly, `p` pauses and resumes (not for NEB), `r` resets the averages, and `PgUp`/`PgDn` page through the log. Redirected output (HiveOS, a log file, a pipe) stays a plain log; `PARANO1D_PLAIN_OUTPUT=1` forces it.
+Keys: `q` quits cleanly, `p` pauses and resumes (not for NEB and MCA), `r` resets the averages, and `PgUp`/`PgDn` page through the log. Redirected output (HiveOS, a log file, a pipe) stays a plain log; `PARANO1D_PLAIN_OUTPUT=1` forces it.
 
 ## License
 
-GB Miner is proprietary software, distributed as a binary release; see `LICENSE`. That license prohibits reverse engineering, decompilation, disassembly and analysis by any automated system (including large language models), except where such a prohibition is void under applicable mandatory law. Third-party components and their licenses are listed at the end of the same file.
+GB Miner is proprietary software, distributed as a binary release; see `LICENSE` in this repository, or run `gb-miner licenses` (Windows `gb-miner.exe licenses`, HiveOS `gb-miner-hiveOS licenses`). That license prohibits reverse engineering, decompilation, disassembly and analysis by any automated system (including large language models), except where such a prohibition is void under applicable mandatory law. Third-party components and their licenses are listed at the end of the same text.
