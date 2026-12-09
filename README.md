@@ -11,10 +11,16 @@ You pick the coin with one setting, `COIN=noid`, `tape`, `neb` or `mca` (`--coin
 
 GB Miner is the successor of [GB Parano1d Miner](https://github.com/gustlborg/gb-parano1d-miner) 3.0.6. Since 1.0.1 it also runs GTX 900 and GTX 10 cards and is faster on GTX 16, RTX 20 and Volta cards; since 1.1.1 it is faster on GTX 10. Every other card runs the kernels of 3.0.6 unchanged. All of this applies to NOID and TAPE alike.
 
-**Current release: v1.3.0**
+**Current release: v1.3.1**
+
+- **NEB engine r47f:** faster with the combined jobs of NEB 1.1.0 (from block 30420). In our measurements with block models of the NEB chain about 28 % more than with 1.3.0 on an RTX 5090, 9 % on an RTX 3060 and 5 % on an RTX 5070 Ti. See [NEB](#neb).
+- **MCA engine 0.4.3:** pools see the miner's own hashrate; the MCA GB Pool shows it as "reported" soon after the start. See [MCA](#mca).
+- **Start files:** every clock and power line now says how to give each GPU its own value, in the order of `DEVICES` (for example `LOCK_CORE_CLOCK="2600,2450,1750"`).
+
+In 1.3.0:
 
 - **New: MCA (Mercatura).** GB Miner now mines MercaHash V2 on NVIDIA cards from the GTX 16 and RTX 20 series up to the RTX 50 series, on Linux, Windows and HiveOS; start script `start-mca`, default pool the MCA GB Pool (`stratum.mca.pool.army`). See [MCA](#mca).
-- **Ready for the NEB network upgrade at block 30420** (NEB 1.1.0, around 9 December 2026, 15:00 UTC): from that block on, every NEB attempt computes both models, Kepler and TESS. The NEB engine r46 switches by itself; **GB Miner 1.2.0 and older find no NEB shares after the upgrade, so please update before then.** The NEB hashrate (MA/s) reads lower from then on and cannot be compared with the figures before; block reward and block time stay the same. NOID and TAPE mine as with 1.2.0.
+- **Ready for the NEB network upgrade at block 30420** (NEB 1.1.0, around 9 December 2026, 15:00 UTC): from that block on, every NEB attempt computes both models, Kepler and TESS. The NEB engine r46 switches by itself; **GB Miner 1.2.0 and older find no NEB shares after the upgrade.** The NEB hashrate (MA/s) reads lower from then on and cannot be compared with the figures before; block reward and block time stay the same. NOID and TAPE mine as with 1.2.0.
 - **`gb-miner licenses`** prints the license terms and the third-party notices (Windows `gb-miner.exe licenses`, HiveOS `gb-miner-hiveOS licenses`; `--output licenses.txt` writes them to a file). The packages are slimmer: no `LICENSE`, `RELEASE_NOTES.md` or `SHA256SUMS` inside; the notes and the archive checksums are on the release page.
 
 In 1.2.0:
@@ -41,7 +47,7 @@ Since 1.0.1:
 - **HiveOS on a rig with an integrated GPU:** the panel showed one card's hashrate on the integrated GPU (for example an Intel HD Graphics) and left the last card empty, because the HiveOS script reported shifted bus numbers. It now reports each card's own bus number; mining itself and the total hashrate were never affected.
 - RTX 30/40/50, GA100 and Hopper cards run the same kernels as before.
 
-The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/latest).
+The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/tag/v1.3.1).
 
 Since 1.0.0:
 
@@ -56,13 +62,13 @@ Since 1.0.0:
 
 ## Download
 
-Get the archive for your platform from [Releases](../../releases/latest), unpack it, and run it from inside the folder.
+Get the archive for your platform from [Releases](../../releases/tag/v1.3.1), unpack it, and run it from inside the folder.
 
 | Platform | Archive |
 |---|---|
-| Linux | `gb-miner-1.3.0-linux.tar.gz` |
-| Windows | `gb-miner-1.3.0-windows.zip` |
-| HiveOS | `gb-miner-1.3.0.tar.gz` (custom-miner package) |
+| Linux | `gb-miner-1.3.1-linux.tar.gz` |
+| Windows | `gb-miner-1.3.1-windows.zip` |
+| HiveOS | `gb-miner-1.3.1.tar.gz` (custom-miner package) |
 
 The `SHA256SUMS` on the release page lists the SHA-256 of all three archives. Inside the package, the program checks every engine against the signed list in `modules/` before it starts it.
 
@@ -95,10 +101,10 @@ In the `.bat` files each line reads `set "FIELD=value"`, for example `set "WALLE
 
 **HiveOS:** Flight Sheet → Custom miner:
 - Miner name: `gb-miner`
-- Installation URL: `https://github.com/gustlborg/gb-miner/releases/download/v1.3.0/gb-miner-1.3.0.tar.gz`
+- Installation URL: `https://github.com/gustlborg/gb-miner/releases/download/v1.3.1/gb-miner-1.3.1.tar.gz`
 - Wallet and worker template: `%WAL%.%WORKER_NAME%` (or your address)
 - Pool URL: a pool address, `host:port` (taken as plain Stratum; for a TLS port write `stratum+tls://host:port`), or a pool name such as `gbpool`. Empty means the GB Pool of the coin.
-- Extra config arguments: `COIN=noid`, `tape`, `neb` or `mca` (without it the wallet decides). Everything else is optional, for example `MODE=performance` or `LOCK_CORE_CLOCK=`, `LOCK_MEM_CLOCK=`, `CORE_OFFSET=` (see the README inside the package).
+- Extra config arguments: `COIN=noid`, `tape`, `neb` or `mca` (without it the wallet decides). Everything else is optional, for example `MODE=performance` or `LOCK_CORE_CLOCK=`, `LOCK_MEM_CLOCK=`, `CORE_OFFSET=` (see the README inside the package). Different cards in one rig take one value each, in the order of `DEVICES`: `DEVICES=0,1` with `LOCK_CORE_CLOCK=2600,2450` and `POWER_LIMIT=270,140`.
 
 HiveOS derives the miner name from the archive's file name, so use exactly this URL and `gb-miner`. A flight sheet with the old miner name `parano1d` keeps running GB Parano1d Miner. To switch, create a flight sheet with `gb-miner`. On HiveOS the rig's OC profile owns the clocks: memory-clock autotune stays off there unless you add `AUTOTUNE=on`.
 
