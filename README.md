@@ -11,7 +11,14 @@ You pick the coin with one setting, `COIN=noid`, `tape`, `neb` or `mca` (`--coin
 
 GB Miner is the successor of [GB Parano1d Miner](https://github.com/gustlborg/gb-parano1d-miner) 3.0.6. Since 1.0.1 it also runs GTX 900 and GTX 10 cards and is faster on GTX 16, RTX 20 and Volta cards; since 1.1.1 it is faster on GTX 10. Every other card runs the kernels of 3.0.6 unchanged. All of this applies to NOID and TAPE alike.
 
-**Current release: v1.3.1**
+**Current release: v1.3.2**
+
+- **NEB engine r49b:** kernels for heavy Kepler blocks (on such blocks, like block 30632, about seven times as fast as 1.3.1), and the sky search takes part in every current kind of work of the NEB project, chosen with `SKY_VERSIONS` (optional, off by default). See [NEB](#neb).
+- **NEB developer fee 1 %** (before: 2 %); NOID, TAPE and MCA stay at 2 %.
+- **HiveOS flight sheet:** `gb-miner-1.3.2-hiveos-flight-sheet.txt` on the release page (and `FLIGHT-SHEET.txt` in the HiveOS package): every field of the flight sheet for all four coins, the GB Pool ports, other pools and a JSON to import.
+- **NEB pool example:** HimPool next to Suprnova and 2Miners.
+
+In 1.3.1:
 
 - **NEB engine r47f:** faster with the combined jobs of NEB 1.1.0 (from block 30420). In our measurements with block models of the NEB chain about 28 % more than with 1.3.0 on an RTX 5090, 9 % on an RTX 3060 and 5 % on an RTX 5070 Ti. See [NEB](#neb).
 - **MCA engine 0.4.3:** pools see the miner's own hashrate; the MCA GB Pool shows it as "reported" soon after the start. See [MCA](#mca).
@@ -47,7 +54,7 @@ Since 1.0.1:
 - **HiveOS on a rig with an integrated GPU:** the panel showed one card's hashrate on the integrated GPU (for example an Intel HD Graphics) and left the last card empty, because the HiveOS script reported shifted bus numbers. It now reports each card's own bus number; mining itself and the total hashrate were never affected.
 - RTX 30/40/50, GA100 and Hopper cards run the same kernels as before.
 
-The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/latest).
+The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/tag/v1.3.2).
 
 Since 1.0.0:
 
@@ -62,13 +69,14 @@ Since 1.0.0:
 
 ## Download
 
-Get the archive for your platform from [Releases](../../releases/latest), unpack it, and run it from inside the folder.
+Get the archive for your platform from [Releases](../../releases/tag/v1.3.2), unpack it, and run it from inside the folder.
 
 | Platform | Archive |
 |---|---|
-| Linux | `gb-miner-1.3.1-linux.tar.gz` |
-| Windows | `gb-miner-1.3.1-windows.zip` |
-| HiveOS | `gb-miner-1.3.1.tar.gz` (custom-miner package) |
+| Linux | `gb-miner-1.3.2-linux.tar.gz` |
+| Windows | `gb-miner-1.3.2-windows.zip` |
+| HiveOS | `gb-miner-1.3.2.tar.gz` (custom-miner package) |
+| HiveOS flight sheet | `gb-miner-1.3.2-hiveos-flight-sheet.txt` (every field for all four coins, JSON to import) |
 
 The `SHA256SUMS` on the release page lists the SHA-256 of all three archives. Inside the package, the program checks every engine against the signed list in `modules/` before it starts it.
 
@@ -99,9 +107,9 @@ In the `.bat` files each line reads `set "FIELD=value"`, for example `set "WALLE
 ./gb-miner.exe cuda-mine --coin tape --pool gbpool --coinbase <your-tape1-address> --worker rig0
 ```
 
-**HiveOS:** Flight Sheet → Custom miner:
+**HiveOS:** Flight Sheet → Custom miner (step by step for every coin: `gb-miner-1.3.2-hiveos-flight-sheet.txt` on the release page):
 - Miner name: `gb-miner`
-- Installation URL: `https://github.com/gustlborg/gb-miner/releases/download/v1.3.1/gb-miner-1.3.1.tar.gz`
+- Installation URL: `https://github.com/gustlborg/gb-miner/releases/download/v1.3.2/gb-miner-1.3.2.tar.gz`
 - Wallet and worker template: `%WAL%.%WORKER_NAME%` (or your address)
 - Pool URL: a pool address, `host:port` (taken as plain Stratum; for a TLS port write `stratum+tls://host:port`), or a pool name such as `gbpool`. Empty means the GB Pool of the coin.
 - Extra config arguments: `COIN=noid`, `tape`, `neb` or `mca` (without it the wallet decides). Everything else is optional, for example `MODE=performance` or `LOCK_CORE_CLOCK=`, `LOCK_MEM_CLOCK=`, `CORE_OFFSET=` (see the README inside the package). Different cards in one rig take one value each, in the order of `DEVICES`: `DEVICES=0,1` with `LOCK_CORE_CLOCK=2600,2450` and `POWER_LIMIT=270,140`.
@@ -132,10 +140,10 @@ For TAPE you can also paste a pool's web address (`https://tape.pool.army`, `htt
 
 ## NEB
 
-- Start `start-neb.sh` / `start-neb.bat`, payout address `neb1…`. Default pool: the NEB GB Pool, `stratum+tcp://stratum.neb.pool.army:3333` (`gbpool`; `gbpool-farm` on 3335, `gbpool-solo` on 3336); any other NEB pool works with its address over plain Stratum. Cards: GTX 16 and RTX 20/30/40/50 and other GPUs with compute capability 7.5, 8.x, 9.x (H100) or 12.x. Driver 535 or newer (on Windows tested with 621); RTX 50 cards run fastest with 580 or newer. The engine uses the GPU's memory for its tables, so nothing else should run on a card while it mines NEB. Leave the memory clock alone for NEB unless you have measured your card: the low memory clock of NOID and TAPE (810 MHz) halves the TESS rate on the RTX 4060 Ti and RTX 5070 Ti we measured (the RTX 3060 lost nothing, see "NEB OC profiles").
+- Start `start-neb.sh` / `start-neb.bat`, payout address `neb1…`. Default pool: the NEB GB Pool, `stratum+tcp://stratum.neb.pool.army:3333` (`gbpool`; `gbpool-farm` on 3335, `gbpool-solo` on 3336); any other NEB pool works with its address over plain Stratum, for example `stratum+tcp://neb.suprnova.cc:7804` (Suprnova), `stratum+tcp://neb.2miners.com:9494` (2Miners) or `stratum+tcp://eu.himpool.com:1525` (HimPool; rigs: port `1526`). Cards: GTX 16 and RTX 20/30/40/50 and other GPUs with compute capability 7.5, 8.x, 9.x (H100) or 12.x. Driver 535 or newer (on Windows tested with 621); RTX 50 cards run fastest with 580 or newer. The engine uses the GPU's memory for its tables, so nothing else should run on a card while it mines NEB. Leave the memory clock alone for NEB unless you have measured your card: the low memory clock of NOID and TAPE (810 MHz) halves the TESS rate on the RTX 4060 Ti and RTX 5070 Ti we measured (the RTX 3060 lost nothing, see "NEB OC profiles").
 - Wallet, worker, `--devices`, power limit, clock locks and offsets, the backup pool and the HiveOS statistics work as for NOID and TAPE. Mining modes and autotune are for NOID and TAPE only.
-- **NEB network upgrade at block 30420** (NEB 1.1.0, around 9 December 2026): from then on one attempt covers both NEB models, so the hashrate shown (MA/s) is lower than before and cannot be compared with it. GB Miner 1.2.0 and older find no NEB shares after the upgrade; your pool has to support NEB 1.1.0 as well (the NEB GB Pool does).
-- **Sky search (optional, off by default):** next to mining, the NEB engine can take part in the NEB project's search for repeating dips in the light curves of faint stars. `SKY_CPU_THREADS` (CPU threads at the lowest priority), `SKY_CPU_PERCENT` (share of their time) and `SKY_GPU_PERCENT` (share of each GPU's time, one value or one per GPU: `0,10` = only GPU 1) in `start-neb.sh` / `start-neb.bat` and on HiveOS. It earns nothing; the GPU share is taken from mining while the sky server has work. The miner tells the sky server its payout address and card models.
+- **NEB network upgrade at block 30420** (NEB 1.1.0, 9 December 2026): since then one attempt covers both NEB models, so the hashrate shown (MA/s) is lower than before and cannot be compared with it. GB Miner 1.2.0 and older find no NEB shares since the upgrade; your pool has to support NEB 1.1.0 as well (the NEB GB Pool does).
+- **Sky search (optional, off by default):** next to mining, the NEB engine can take part in the NEB project's search for repeating dips in the light curves of faint stars. `SKY_CPU_THREADS` (CPU threads at the lowest priority), `SKY_CPU_PERCENT` (share of their time) and `SKY_GPU_PERCENT` (share of each GPU's time, one value or one per GPU in the order of `DEVICES`: `0,10` = only the second GPU) in `start-neb.sh` / `start-neb.bat` and on HiveOS. `SKY_VERSIONS` (default `1,2`) chooses the kinds of work: `1` light curves the server prepared, `2` light curve files read from NASA's public archive (about 10 MB a batch), `3` strips of the TESS full-frame images (0.5–1.5 GB per batch), `4` the search for faint objects that move across the images (CPU threads only); `SKY_MAX_GB_DAY` limits what is read from NASA's archive per day. Nothing is stored on disk. It earns nothing; the GPU share is taken from mining while the sky server has work. The miner tells the sky server its payout address and card models.
 
 ## MCA
 
@@ -199,7 +207,7 @@ The README inside each package covers all of this in detail.
 
 ## Developer fee
 
-This miner mines a disclosed **2 % developer fee** for every coin, into a wallet of the coin being mined: a NOID wallet when you mine NOID, a TAPE wallet when you mine TAPE, and so on. On Stratum pools the fee runs as a second session to the same pool under your worker name, interleaved continuously rather than taken as one long block. The fee has no log lines of its own. Its shares are not counted in the miner's share totals, so the hashrate shown is the card's full rate. The fee wallets are never displayed; this README is the disclosure.
+This miner mines a disclosed developer fee for every coin, **2 %** for NOID, TAPE and MCA and **1 %** for NEB, into a wallet of the coin being mined: a NOID wallet when you mine NOID, a TAPE wallet when you mine TAPE, and so on. On Stratum pools the fee runs as a second session to the same pool under your worker name, interleaved continuously rather than taken as one long block. The fee has no log lines of its own. Its shares are not counted in the miner's share totals, so the hashrate shown is the card's full rate. The fee wallets are never displayed; this README is the disclosure.
 
 ## Dashboard
 
