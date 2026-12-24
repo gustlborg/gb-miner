@@ -1,0 +1,23 @@
+{
+  "name": "PRL-GB-MINER",
+  "isFavorite": false,
+  "items": [
+    {
+      "coin": "PRL",
+      "pool_ssl": false,
+      "pool_urls": ["de.pearl.herominers.com:1200"],
+      "dpool_ssl": false,
+      "miner": "custom",
+      "miner_alt": "gb-miner",
+      "miner_config": {
+        "url": "stratum+tcp://de.pearl.herominers.com:1200",
+        "pass": "x",
+        "miner": "gb-miner",
+        "template": "%WAL%.%WORKER_NAME%",
+        "install_url": "https://github.com/gustlborg/gb-miner/releases/download/v1.4.0/gb-miner-1.4.0.tar.gz",
+        "user_config": "COIN=prl"
+      },
+      "pool_geo": []
+    }
+  ]
+}

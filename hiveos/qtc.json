@@ -1,0 +1,23 @@
+{
+  "name": "QTC-GB-MINER",
+  "isFavorite": false,
+  "items": [
+    {
+      "coin": "QTC",
+      "pool_ssl": false,
+      "pool_urls": ["quantus.suprnova.cc:7071"],
+      "dpool_ssl": false,
+      "miner": "custom",
+      "miner_alt": "gb-miner",
+      "miner_config": {
+        "url": "stratum+tcp://quantus.suprnova.cc:7071",
+        "pass": "x",
+        "miner": "gb-miner",
+        "template": "%WAL%.%WORKER_NAME%",
+        "install_url": "https://github.com/gustlborg/gb-miner/releases/download/v1.4.0/gb-miner-1.4.0.tar.gz",
+        "user_config": "COIN=qtc"
+      },
+      "pool_geo": []
+    }
+  ]
+}
