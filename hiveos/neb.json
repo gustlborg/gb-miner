@@ -14,7 +14,7 @@
         "pass": "x",
         "miner": "gb-miner",
         "template": "%WAL%.%WORKER_NAME%",
-        "install_url": "https://github.com/gustlborg/gb-miner/releases/download/v1.4.0/gb-miner-1.4.0.tar.gz",
+        "install_url": "https://github.com/gustlborg/gb-miner/releases/download/v1.4.1/gb-miner-1.4.1.tar.gz",
         "user_config": "COIN=neb"
       },
       "pool_geo": []

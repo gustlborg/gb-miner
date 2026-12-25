@@ -20,7 +20,7 @@ Before you start:
 The installation URL in the files must be exactly the release URL, because HiveOS takes the miner name from the file name:
 
 ```
-https://github.com/gustlborg/gb-miner/releases/download/v1.4.0/gb-miner-1.4.0.tar.gz
+https://github.com/gustlborg/gb-miner/releases/download/v1.4.1/gb-miner-1.4.1.tar.gz
 ```
 
 Back to the [start page](../README.md).

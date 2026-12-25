@@ -17,4 +17,4 @@ Back to the [start page](../README.md).
 | Coin | GPUs | Linux and HiveOS | Windows |
 |---|---|---|---|
 | QTC | GTX 16, RTX 20/30/40, A100, A30, CMP 170HX, H100 and other cards with compute capability 7.5, 8.x or 9.x | 525 or newer (measured with 550 to 620) | 527 or newer (tested with 621.24) |
-| QTC | RTX 50 and other cards with compute capability 12.x | 570 or newer (measured with 595) | 572 or newer |
+| QTC | RTX 50 and other cards with compute capability 12.x | 570 or newer (measured with 575 to 620) | 572 or newer (RTX 50 not tested on Windows) |

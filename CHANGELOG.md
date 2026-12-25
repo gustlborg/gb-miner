@@ -2,7 +2,18 @@
 
 Back to the [start page](README.md).
 
-## 1.4.0 (current release)
+## 1.4.1 (current release)
+
+- **QTC engine 0.3.3: fixed a crash at start on RTX 50 cards with NVIDIA driver 615 or newer.** With 1.4.0 the QTC engine ended at once on such a rig, before mining; drivers up to 610 were not affected. RTX 30 cards mine about 0.6 % faster. See [QTC](docs/qtc.md).
+- **A failing card no longer stops the rig (NOID and TAPE).** When the engine of one card ends with a GPU error, GB Miner reports it, keeps mining on the other cards and starts that card's engine again after 30, 60 and 120 seconds. A card that still fails after the third restart is taken out of the run and named in the log; the miner only ends when no card is left. Before, one failing card ended the whole miner. This applies to Stratum pools, which is every pool GB Miner has a name for.
+- **PRL engine 0.2.5: a card that cannot be opened no longer stops the rig.** The engine names the card, GB Miner takes it out after two starts and mines on with the others. If the driver refuses one of the kernel schedules on a card, the card mines with one of the others and the terminal says so. Hashrate, supported cards and pools are those of 0.2.4.
+- **A card the driver has taken off no longer hides the cards behind it (NEB, MCA, PRL and QTC).** When `nvidia-smi` shows `GPU requires reset` for a card, GB Miner leaves it out before it starts the engine, names it in the log and mines on with all other cards. Before, the engines saw only the cards listed before that card.
+- **Crashed engine:** the log says how it ended, for example `stopped by signal 11 (SIGSEGV, invalid memory access)`.
+- **Start errors of a card** are forgotten after 30 minutes, like the other card errors; two within 30 minutes still take the card out.
+- **Small corrections:** the web addresses of the pools removed in 1.4.0 are no longer recognised; the notice inside the program names the command that prints the license terms (`gb-miner licenses`); the HiveOS flight sheet text keeps to 100 characters a line.
+
+## 1.4.0
+
 
 - **New: QTC (Quantus).** GB Miner now mines Quantus on NVIDIA cards from the GTX 16 and RTX 20 series up to the RTX 50 series and on A100 and H100 (compute capability 7.5, 8.x, 9.x or 12.x), on Linux, Windows and HiveOS: start `start-qtc.sh` / `start-qtc.bat`, payout address `qz...`. Every one of these cards runs a kernel made for its architecture; a portable kernel takes over if a driver refuses it. The engine checks every result on the CPU before it sends a share, keeps one pool connection for all cards and needs almost no GPU memory. QTC has no GB Pool: the default pool is Suprnova (`suprnova`); `luckypool`, `aethelblock` and `kryptex` are pool names as well, and another QTC pool with the same protocol can be set with its address over plain Stratum (`stratum+tcp://`). See [QTC](docs/qtc.md).
 - **New: PRL (Pearl).** GB Miner now mines Pearl on NVIDIA cards with tensor cores, RTX 20, 30, 40 and 50, A100 and H100, on Linux, Windows and HiveOS; start script `start-prl`, default pool HeroMiners, Europe (`herominers`; PRL has no GB Pool), developer fee 1 %. See [PRL](docs/prl.md).
@@ -55,7 +66,7 @@ Back to the [start page](README.md).
 - **HiveOS on a rig with an integrated GPU:** the panel showed one card's hashrate on the integrated GPU (for example an Intel HD Graphics) and left the last card empty, because the HiveOS script reported shifted bus numbers. It now reports each card's own bus number; mining itself and the total hashrate were never affected.
 - RTX 30/40/50, GA100 and Hopper cards run the same kernels as before.
 
-The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/tag/v1.4.0).
+The complete lists of the new and the faster GPUs and the NVIDIA driver per GPU family are in the [release notes](../../releases/tag/v1.4.1).
 
 ## 1.0.0
 

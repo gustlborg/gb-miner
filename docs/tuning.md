@@ -231,6 +231,18 @@ clock/power tuning stays off unless you name the cards this way, so autotune nev
 you did not select. (If the environment already limits visibility through `CUDA_VISIBLE_DEVICES`,
 that restriction is respected.)
 
+If the engine of one card ends with a GPU error while mining, the miner reports it, keeps mining on
+the other cards and starts that card's engine again after 30, 60 and 120 seconds. A card that still
+fails after the third restart is taken out of the run and named in the log; the miner ends only
+when no card is left. This is how NOID and TAPE behave at Stratum pools. NEB, MCA, PRL and QTC run
+one engine for all cards: after a card error the miner starts it again by itself, and a card that
+keeps failing is taken out while the others mine on.
+
+A card the NVIDIA driver has taken off (`nvidia-smi` shows `GPU requires reset` for it, mostly
+after GPU errors) cannot mine until the rig is restarted. For NEB, MCA, PRL and QTC the miner
+leaves such a card out before it starts the engine, at the start and at every restart of the
+engine, names the card and the state in the log and mines on with the other cards.
+
 ## Hardware
 
 Supported cards (NOID and TAPE; NEB, MCA, PRL and QTC: see their pages):

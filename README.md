@@ -18,14 +18,14 @@
 
 ## Get it
 
-Current release: **v1.4.0**. Get the archive for your platform from [Releases](../../releases/tag/v1.4.0), unpack it, and run it from inside the folder.
+Current release: **v1.4.1**. Get the archive for your platform from [Releases](../../releases/tag/v1.4.1), unpack it, and run it from inside the folder.
 
-- **Linux:** `gb-miner-1.4.0-linux.tar.gz`
-- **Windows:** `gb-miner-1.4.0-windows.zip`
+- **Linux:** `gb-miner-1.4.1-linux.tar.gz`
+- **Windows:** `gb-miner-1.4.1-windows.zip`
 - **HiveOS:** copy this one link into the "Installation URL" of your flight sheet:
 
 ```
-https://github.com/gustlborg/gb-miner/releases/download/v1.4.0/gb-miner-1.4.0.tar.gz
+https://github.com/gustlborg/gb-miner/releases/download/v1.4.1/gb-miner-1.4.1.tar.gz
 ```
 
 HiveOS derives the miner name from the archive's file name, so use exactly this URL and the miner name `gb-miner`.

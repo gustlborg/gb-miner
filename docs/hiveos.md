@@ -16,7 +16,7 @@ Back to the [start page](../README.md).
 In HiveOS: **Flight Sheet, Custom miner**. Copy this one link into the installation URL:
 
 ```
-https://github.com/gustlborg/gb-miner/releases/download/v1.4.0/gb-miner-1.4.0.tar.gz
+https://github.com/gustlborg/gb-miner/releases/download/v1.4.1/gb-miner-1.4.1.tar.gz
 ```
 
 HiveOS derives the miner name from the archive's file name (everything before the last `-`), and it must come out as `gb-miner`; so use exactly this URL and `gb-miner`. A flight sheet with the old miner name `parano1d` keeps running GB Parano1d Miner. To switch, create a flight sheet with `gb-miner`. Coming from an older version: change the installation URL in the flight sheet to the new file name, since HiveOS keeps an installed package of the same name.
